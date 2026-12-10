@@ -9,7 +9,11 @@ import AppFooter from '@/components/common/AppFooter.vue'
     <AppNavbar />
 
     <main class="main-content">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <Transition name="page" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
     </main>
 
     <AppFooter />
@@ -25,5 +29,15 @@ import AppFooter from '@/components/common/AppFooter.vue'
 
 .main-content {
   flex: 1;
+}
+
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 300ms ease;
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }
 </style>

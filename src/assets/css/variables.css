@@ -22,6 +22,7 @@
 
   --transition-fast: 180ms ease;
   --transition-normal: 300ms ease;
+  --transition-theme: 350ms ease;
 
   --navbar-height: 80px;
 }

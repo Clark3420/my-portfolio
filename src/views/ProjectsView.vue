@@ -1,19 +1,43 @@
 
+<script setup>
+import { Motion } from 'motion-v'
+</script>
 <template>
   <div class="projects-page">
-    <section class="projects-intro container-custom py-5">
+    <Motion
+      as="section"
+      class="projects-intro container-custom py-5"
+      :initial="{ opacity: 0, y: 35 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.3 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <p class="section-eyebrow">SELECTED WORK</p>
       <h1>Projects & explorations.</h1>
       <p class="projects-lead">
         A collection of work, ideas, and things I've built.
       </p>
-    </section>
+    </Motion>
 
-    <section class="projects-empty container-custom py-5">
+    <Motion
+      as="section"
+      class="projects-empty container-custom py-5"
+      :initial="{ opacity: 0, y: 25 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.2 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <div class="empty-content">
-        <div class="empty-icon">
+        <Motion
+          as="div"
+          class="empty-icon"
+          :initial="{ opacity: 0, scale: 0.85 }"
+          :while-in-view="{ opacity: 1, scale: 1 }"
+          :viewport="{ once: true }"
+          :transition="{ duration: 1, delay: 0.2, ease: [0.22, 1, 0.36, 1] }"
+        >
           <span>CO.</span>
-        </div>
+        </Motion>
 
         <p class="section-eyebrow">CURRENTLY IN PROGRESS</p>
         <h2>Currently curating my work.</h2>
@@ -23,7 +47,7 @@
           Check back soon.
         </p>
       </div>
-    </section>
+    </Motion>
   </div>
 </template>
 

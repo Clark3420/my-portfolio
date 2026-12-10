@@ -1,6 +1,7 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import { Motion } from 'motion-v'
 
 const skillGroups = [
   {
@@ -33,7 +34,17 @@ const skillGroups = [
 <template>
   <section class="skills-preview">
     <div class="container-custom">
-      <div class="skills-heading">
+      <Motion
+        as="div"
+        class="skills-heading"
+        :initial="{ opacity: 0, y: 35 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.3 }"
+        :transition="{
+          duration: 0.8,
+          ease: [0.22, 1, 0.36, 1]
+        }"
+      >
         <div>
           <span class="section-eyebrow">MY TECHNICAL TOOLKIT</span>
           <h2>Tools & <span>technologies.</span></h2>
@@ -43,13 +54,22 @@ const skillGroups = [
           A collection of technologies and tools I've worked with while
           exploring and developing software applications.
         </p>
-      </div>
+      </Motion>
 
       <div class="skills-list">
-        <article
-          v-for="group in skillGroups"
+        <Motion
+          v-for="(group, index) in skillGroups"
           :key="group.number"
+          as="article"
           class="skill-group"
+          :initial="{ opacity: 0, y: 35 }"
+          :while-in-view="{ opacity: 1, y: 0 }"
+          :viewport="{ once: true, amount: 0.25 }"
+          :transition="{
+            duration: 0.75,
+            delay: index * 0.12,
+            ease: [0.22, 1, 0.36, 1]
+          }"
         >
           <div class="skill-category">
             <span class="skill-number">{{ group.number }}</span>
@@ -66,7 +86,7 @@ const skillGroups = [
               {{ technology }}
             </span>
           </div>
-        </article>
+        </Motion>
       </div>
 
       <div class="skills-bottom">
@@ -173,13 +193,15 @@ const skillGroups = [
   border: 1px solid var(--color-border);
   font-size: 0.8rem;
   transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast);
+  background-color var(--transition-fast),
+  color var(--transition-fast),
+  transform 0.3s ease;
 }
 
 .technology-item:hover {
   color: var(--color-text-inverse);
   background-color: var(--color-primary);
+  transform: translateY(-4px);
 }
 
 .skills-bottom {

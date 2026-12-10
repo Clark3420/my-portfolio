@@ -1,9 +1,12 @@
 <script setup>
 import { useTheme } from '@/composables/useTheme'
+import { MotionConfig } from 'motion-v'
 
 useTheme()
 </script>
 
 <template>
-  <RouterView />
+  <MotionConfig reducedMotion="user">
+    <RouterView />
+  </MotionConfig>
 </template>

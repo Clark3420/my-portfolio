@@ -12,6 +12,7 @@
 .site-footer {
   padding: 1.5rem 0;
   border-top: 1px solid var(--color-border);
+  transition: border-color var(--transition-theme);
 }
 
 .footer-content {
@@ -23,7 +24,9 @@
 
 .footer-content p {
   margin: 0;
+  color: var(--color-text-muted);
   font-size: 0.85rem;
+  transition: color var(--transition-theme);
 }
 
 @media (max-width: 576px) {

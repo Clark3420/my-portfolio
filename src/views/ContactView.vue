@@ -1,6 +1,7 @@
 
 <script setup>
 import { ref } from 'vue'
+import { Motion } from 'motion-v'
 import emailjs from '@emailjs/browser'
 
 const form = ref({
@@ -72,18 +73,32 @@ async function sendEmail() {
 
 <template>
   <div class="contact-page">
-    <section class="contact-intro container-custom py-5">
+    <Motion
+      as="section"
+      class="contact-intro container-custom py-5"
+      :initial="{ opacity: 0, y: 35 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.3 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <p class="section-eyebrow">GET IN TOUCH</p>
       <h1>Let's start a conversation.</h1>
       <p class="contact-lead">
         Have a project in mind, an opportunity to share, or simply want
         to connect? I'd be happy to hear from you.
       </p>
-    </section>
+    </Motion>
 
     <section class="contact-content container-custom py-5">
       <div class="row g-5">
-        <div class="col-lg-5">
+        <Motion
+          as="div"
+          class="col-lg-5"
+          :initial="{ opacity: 0, y: 30 }"
+          :while-in-view="{ opacity: 1, y: 0 }"
+          :viewport="{ once: true, amount: 0.2 }"
+          :transition="{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }"
+        >
           <p class="section-eyebrow">01 / CONTACT INFORMATION</p>
           <h2>Let's connect.</h2>
           <p>
@@ -117,9 +132,16 @@ async function sendEmail() {
               </a>
             </div>
           </div>
-        </div>
+        </Motion>
 
-        <div class="col-lg-7">
+        <Motion
+          as="div"
+          class="col-lg-7"
+          :initial="{ opacity: 0, y: 35 }"
+          :while-in-view="{ opacity: 1, y: 0 }"
+          :viewport="{ once: true, amount: 0.2 }"
+          :transition="{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }"
+        >
           <p class="section-eyebrow">02 / SEND A MESSAGE</p>
           <h2>Send me a message.</h2>
 
@@ -203,7 +225,7 @@ async function sendEmail() {
               </div>
             </div>
           </form>
-        </div>
+        </Motion>
       </div>
     </section>
   </div>

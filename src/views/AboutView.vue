@@ -1,8 +1,18 @@
 
+<script setup>
+import { Motion } from 'motion-v'
+</script>
 <template>
   <div class="about-page">
     <!-- Introduction -->
-    <section class="about-intro container-custom py-5">
+    <Motion
+      as="section"
+      class="about-intro container-custom py-5"
+      :initial="{ opacity: 0, y: 35 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.3 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <p class="section-eyebrow">GET TO KNOW ME</p>
       <h1>A little about who I am.</h1>
       <p class="about-lead">
@@ -10,10 +20,17 @@
         Technology, interested in building thoughtful and practical digital
         experiences.
       </p>
-    </section>
+    </Motion>
 
     <!-- Background -->
-    <section class="about-background container-custom py-5">
+    <Motion
+        as="section"
+        class="about-background container-custom py-5"
+        :initial="{ opacity: 0, y: 40 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.2 }"
+        :transition="{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }"
+      >
       <div class="row g-5">
         <div class="col-lg-4">
           <p class="section-eyebrow">01 / BACKGROUND</p>
@@ -39,10 +56,17 @@
           </p>
         </div>
       </div>
-    </section>
+    </Motion>
 
     <!-- Education -->
-    <section class="about-education container-custom py-5">
+    <Motion
+        as="section"
+        class="about-education container-custom py-5"
+        :initial="{ opacity: 0, y: 30 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.25 }"
+        :transition="{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }"
+      >
       <div class="row g-5">
         <div class="col-lg-4">
           <p class="section-eyebrow">02 / EDUCATION</p>
@@ -58,10 +82,17 @@
           </div>
         </div>
       </div>
-    </section>
+    </Motion>
 
     <!-- Experience -->
-    <section class="about-experience container-custom py-5">
+    <Motion
+        as="section"
+        class="about-experience container-custom py-5"
+        :initial="{ opacity: 0, y: 35 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.2 }"
+        :transition="{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }"
+      >
       <div class="row g-5">
         <div class="col-lg-4">
           <p class="section-eyebrow">03 / EXPERIENCE</p>
@@ -86,7 +117,7 @@
           </div>
         </div>
       </div>
-    </section>
+    </Motion>
   </div>
 </template>
 <style scoped>

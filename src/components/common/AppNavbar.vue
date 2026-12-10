@@ -180,10 +180,29 @@ onUnmounted(() => {
 }
 
 .nav-link {
+  position: relative;
   padding: 0.75rem 1rem !important;
   color: var(--color-text-muted);
   font-size: 0.9rem;
   transition: color var(--transition-fast);
+}
+
+.nav-link::after {
+  position: absolute;
+  right: 1rem;
+  bottom: 0.35rem;
+  left: 1rem;
+  height: 1px;
+  background-color: var(--color-secondary);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.desktop-nav .nav-link:hover::after,
+.desktop-nav .nav-link.active::after {
+  transform: scaleX(1);
 }
 
 .desktop-nav .nav-link:hover,
@@ -326,6 +345,52 @@ onUnmounted(() => {
 .drawer-enter-from,
 .drawer-leave-to {
   transform: translateX(100%);
+}
+
+.drawer-header,
+.drawer-nav li,
+.drawer-footer {
+  animation: drawer-content-reveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.drawer-header {
+  animation-delay: 0.12s;
+}
+
+.drawer-nav li:nth-child(1) {
+  animation-delay: 0.18s;
+}
+
+.drawer-nav li:nth-child(2) {
+  animation-delay: 0.24s;
+}
+
+.drawer-nav li:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.drawer-nav li:nth-child(4) {
+  animation-delay: 0.36s;
+}
+
+.drawer-nav li:nth-child(5) {
+  animation-delay: 0.42s;
+}
+
+.drawer-footer {
+  animation-delay: 0.48s;
+}
+
+@keyframes drawer-content-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .backdrop-enter-active,

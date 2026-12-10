@@ -1,10 +1,17 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import { Motion } from 'motion-v'
 </script>
 
 <template>
-  <section class="hero-section">
+  <Motion
+      as="section"
+      class="hero-section"
+      :initial="{ opacity: 0 }"
+      :animate="{ opacity: 1 }"
+      :transition="{ duration: 0.8, ease: 'easeOut' }"
+    >
     <div class="container-custom hero-container">
       <div class="hero-content">
         <span class="hero-eyebrow">
@@ -72,7 +79,7 @@ import { RouterLink } from 'vue-router'
         <span>SCROLL TO EXPLORE ↓</span>
       </div>
     </div>
-  </section>
+  </Motion>
 </template>
 
 <style scoped>
@@ -354,6 +361,82 @@ import { RouterLink } from 'vue-router'
 
   .portrait-side-label {
     right: -1.8rem;
+  }
+}
+
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes editorial-image {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-eyebrow,
+.hero-content h1,
+.hero-description,
+.hero-actions,
+.hero-meta,
+.hero-bottom-content {
+  opacity: 0;
+  animation: editorial-reveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-eyebrow {
+  animation-delay: 0.15s;
+}
+
+.hero-content h1 {
+  animation-delay: 0.3s;
+}
+
+.hero-description {
+  animation-delay: 0.45s;
+}
+
+.hero-actions {
+  animation-delay: 0.6s;
+}
+
+.hero-meta {
+  animation-delay: 0.75s;
+}
+
+.hero-visual {
+  opacity: 0;
+  animation: editorial-image 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+}
+
+.hero-bottom-content {
+  animation-delay: 0.9s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-eyebrow,
+  .hero-content h1,
+  .hero-description,
+  .hero-actions,
+  .hero-meta,
+  .hero-visual,
+  .hero-bottom-content {
+    opacity: 1;
+    animation: none;
   }
 }
 </style>

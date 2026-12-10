@@ -1,12 +1,23 @@
 
 <script setup>
 import { RouterLink } from 'vue-router'
+import { Motion } from 'motion-v'
 </script>
 
 <template>
   <section class="contact-cta">
     <div class="container-custom">
-      <div class="contact-content">
+      <Motion
+        as="div"
+        class="contact-content"
+        :initial="{ opacity: 0, y: 45 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true, amount: 0.3 }"
+        :transition="{
+          duration: 0.9,
+          ease: [0.22, 1, 0.36, 1]
+        }"
+      >
         <span class="section-eyebrow">
           HAVE SOMETHING IN MIND?
         </span>
@@ -25,16 +36,30 @@ import { RouterLink } from 'vue-router'
           Get in touch
           <span>↗</span>
         </RouterLink>
-      </div>
+      </Motion>
 
-      <div class="contact-decoration">
+      <Motion
+        as="div"
+        class="contact-decoration"
+        :initial="{ opacity: 0, scale: 0.9 }"
+        :while-in-view="{ opacity: 1, scale: 1 }"
+        :viewport="{ once: true }"
+        :transition="{ duration: 1.2, delay: 0.2, ease: 'easeOut' }"
+      >
         <span>CO.</span>
-      </div>
+      </Motion>
 
-      <div class="contact-bottom">
+      <Motion
+        as="div"
+        class="contact-bottom"
+        :initial="{ opacity: 0, y: 15 }"
+        :while-in-view="{ opacity: 1, y: 0 }"
+        :viewport="{ once: true }"
+        :transition="{ duration: 0.7, delay: 0.35 }"
+      >
         <span>OPEN TO PROFESSIONAL OPPORTUNITIES</span>
         <span>LET'S START A CONVERSATION.</span>
-      </div>
+      </Motion>
     </div>
   </section>
 </template>

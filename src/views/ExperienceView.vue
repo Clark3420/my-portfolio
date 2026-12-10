@@ -1,16 +1,33 @@
 
+<script setup>
+import { Motion } from 'motion-v'
+</script>
 <template>
   <div class="experience-page">
-    <section class="experience-intro container-custom py-5">
+    <Motion
+      as="section"
+      class="experience-intro container-custom py-5"
+      :initial="{ opacity: 0, y: 35 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.3 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <p class="section-eyebrow">MY PROFESSIONAL JOURNEY</p>
       <h1>Experience & contributions.</h1>
       <p class="experience-lead">
         My professional experience, the projects I've contributed to,
         and the skills I've developed along the way.
       </p>
-    </section>
+    </Motion>
 
-    <section class="experience-work container-custom py-5">
+    <Motion
+      as="section"
+      class="experience-work container-custom py-5"
+      :initial="{ opacity: 0, y: 40 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.2 }"
+      :transition="{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }"
+    >
       <div class="row g-5">
         <div class="col-lg-4">
           <p class="section-eyebrow">01 / WORK EXPERIENCE</p>
@@ -35,9 +52,16 @@
           </div>
         </div>
       </div>
-    </section>
+    </Motion>
 
-    <section class="experience-contributions container-custom py-5">
+    <Motion
+      as="section"
+      class="experience-contributions container-custom py-5"
+      :initial="{ opacity: 0, y: 35 }"
+      :while-in-view="{ opacity: 1, y: 0 }"
+      :viewport="{ once: true, amount: 0.2 }"
+      :transition="{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }"
+    >
       <div class="row g-5">
         <div class="col-lg-4">
           <p class="section-eyebrow">02 / CONTRIBUTIONS</p>
@@ -45,7 +69,14 @@
         </div>
 
         <div class="col-lg-8">
-          <div class="contribution-entry">
+          <Motion
+              as="article"
+              class="contribution-entry"
+              :initial="{ opacity: 0, y: 25 }"
+              :while-in-view="{ opacity: 1, y: 0 }"
+              :viewport="{ once: true, amount: 0.3 }"
+              :transition="{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }"
+            >
             <span class="contribution-number">01</span>
             <h3>Loan Management Website</h3>
             <p>
@@ -57,19 +88,26 @@
               <span>Django</span>
               <span>Bootstrap</span>
             </div>
-          </div>
+          </Motion>
 
-          <div class="contribution-entry">
+          <Motion
+            as="article"
+            class="contribution-entry"
+            :initial="{ opacity: 0, y: 25 }"
+            :while-in-view="{ opacity: 1, y: 0 }"
+            :viewport="{ once: true, amount: 0.3 }"
+            :transition="{ duration: 0.75, delay: 0.15, ease: [0.22, 1, 0.36, 1] }"
+          >
             <span class="contribution-number">02</span>
             <h3>ERP System</h3>
             <p>
               Contributed to the development of an enterprise
               resource planning system as part of the development team.
             </p>
-          </div>
+          </Motion>
         </div>
       </div>
-    </section>
+    </Motion>
   </div>
 </template>
 <style scoped>
