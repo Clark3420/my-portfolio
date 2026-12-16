@@ -5,6 +5,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <script>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme')
+        const initialTheme = savedTheme === 'dark' ? 'dark' : 'light'
+
+        document.documentElement.setAttribute('data-theme', initialTheme)
+      } catch {
+        document.documentElement.setAttribute('data-theme', 'light')
+      }
+    </script>
+
     <title>Clark Ortiz | Web Developer</title>
 
     <meta
@@ -58,10 +69,53 @@
       rel="stylesheet"
     >
     <meta name="google-site-verification" content="W-893UZh4wp-eRjwU8XGqrr8vFCSWkf7118KtQcXrgY" />
+
+    <style>
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      background-color: #f5f0e6;
+    }
+
+    html[data-theme='dark'],
+    html[data-theme='dark'] body {
+      background-color: #211d19;
+    }
+
+    .initial-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--color-background, #f5f0e6);
+      color: var(--color-primary, #3a2a20);
+    }
+  </style>
   </head>
 
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<body>
+  <div class="initial-loader" id="initial-loader">
+    <div class="loader-content">
+      <div class="loader-monogram">CO.</div>
+
+      <div class="loader-progress">
+        <div class="loader-progress-track">
+          <div class="loader-progress-bar"></div>
+        </div>
+
+        <div class="loader-caption">
+          <span>LOADING EXPERIENCE</span>
+          <span>PLEASE WAIT</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="app"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
 </html>
